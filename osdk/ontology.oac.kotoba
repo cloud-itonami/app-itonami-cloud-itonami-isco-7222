@@ -1,0 +1,122 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-7222
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.toolmakerworkshopcoordination.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-7222")
+  (:iri-base "https://itonami.cloud/ns/toolmaker-workshop-coordination#")
+
+  (class :toolmaker-workshop-coordination/ToolmakerCrew
+    (:extends [:kotoba/Resource])
+    (:implements [:toolmaker-workshop-coordination/DomainGovernedArtifact])
+    (:primary-key :toolmaker-workshop-coordination/entityId)
+    (:required [:toolmaker-workshop-coordination/entityId :toolmaker-workshop-coordination/crewName :toolmaker-workshop-coordination/memberCount :toolmaker-workshop-coordination/certificationLevel :toolmaker-workshop-coordination/activeSince :toolmaker-workshop-coordination/isActive])
+    (:invariant "The actor pipeline must follow the sequence :intake -> :advise -> :govern -> :decide -> :commit with :request-approval and :hold as conditio")
+    (:meaning "governor-gated-actor-pipeline"))
+
+  (class :toolmaker-workshop-coordination/WorkshopTask
+    (:extends [:kotoba/Resource])
+    (:implements [:toolmaker-workshop-coordination/DomainGovernedArtifact])
+    (:primary-key :toolmaker-workshop-coordination/entityId)
+    (:required [:toolmaker-workshop-coordination/entityId :toolmaker-workshop-coordination/taskDescription :toolmaker-workshop-coordination/estimatedHours :toolmaker-workshop-coordination/priorityRank :toolmaker-workshop-coordination/deadline :toolmaker-workshop-coordination/isCompleted])
+    (:invariant "Any decision that triggers a hard invariant must enter the :hold state and cannot proceed to :commit without human-in-the-loop approval esca")
+    (:meaning "hard-invariant-enforcement"))
+
+  (class :toolmaker-workshop-coordination/SupplyOrder
+    (:extends [:kotoba/Resource])
+    (:implements [:toolmaker-workshop-coordination/DomainGovernedArtifact])
+    (:primary-key :toolmaker-workshop-coordination/entityId)
+    (:required [:toolmaker-workshop-coordination/entityId :toolmaker-workshop-coordination/materialType :toolmaker-workshop-coordination/quantity :toolmaker-workshop-coordination/unitCost :toolmaker-workshop-coordination/orderedAt :toolmaker-workshop-coordination/isFulfilled])
+    (:invariant "Every audit ledger entry must be immutable once recorded; no mutation of existing entries is permitted, only append-only writes.")
+    (:meaning "audit-trail-integrity"))
+
+  (class :toolmaker-workshop-coordination/GovernorDecision
+    (:extends [:kotoba/Resource])
+    (:implements [:toolmaker-workshop-coordination/DomainGovernedArtifact])
+    (:primary-key :toolmaker-workshop-coordination/entityId)
+    (:required [:toolmaker-workshop-coordination/entityId :toolmaker-workshop-coordination/decisionState :toolmaker-workshop-coordination/confidenceScore :toolmaker-workshop-coordination/decidedAt :toolmaker-workshop-coordination/requiresApproval :toolmaker-workshop-coordination/hardInvariantTriggered])
+    (:invariant "No workshop task may be marked as completed unless all associated physics measurements fall within their defined tolerance ranges.")
+    (:meaning "process-physics-safety"))
+
+  (class :toolmaker-workshop-coordination/AuditLedgerEntry
+    (:extends [:kotoba/Resource])
+    (:implements [:toolmaker-workshop-coordination/DomainGovernedArtifact])
+    (:primary-key :toolmaker-workshop-coordination/entityId)
+    (:required [:toolmaker-workshop-coordination/entityId :toolmaker-workshop-coordination/pipelineStage :toolmaker-workshop-coordination/actorId :toolmaker-workshop-coordination/recordedAt :toolmaker-workshop-coordination/isImmutable :toolmaker-workshop-coordination/checksum])
+    (:invariant "A workshop task cannot be assigned to a crew unless all linked supply orders are in a fulfilled state or have been explicitly waived by the")
+    (:meaning "logistics-continuity"))
+
+  (class :toolmaker-workshop-coordination/PhysicsMeasurement
+    (:extends [:kotoba/Resource])
+    (:implements [:toolmaker-workshop-coordination/DomainGovernedArtifact])
+    (:primary-key :toolmaker-workshop-coordination/entityId)
+    (:required [:toolmaker-workshop-coordination/entityId :toolmaker-workshop-coordination/measurementType :toolmaker-workshop-coordination/measuredValue :toolmaker-workshop-coordination/toleranceRange :toolmaker-workshop-coordination/measuredAt :toolmaker-workshop-coordination/isWithinTolerance])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A physical-AI measurement record from the physai_measure probe used for process-physics validation."))
+
+  (relation :toolmaker-workshop-coordination/crewAssignedTasks
+    (:from :toolmaker-workshop-coordination/ToolmakerCrew)
+    (:to :toolmaker-workshop-coordination/WorkshopTask)
+    (:foreign-key :toolmaker-workshop-coordination/entityId))
+
+  (relation :toolmaker-workshop-coordination/taskRequiresSupply
+    (:from :toolmaker-workshop-coordination/WorkshopTask)
+    (:to :toolmaker-workshop-coordination/SupplyOrder)
+    (:foreign-key :toolmaker-workshop-coordination/entityId))
+
+  (relation :toolmaker-workshop-coordination/governorReviewedDecision
+    (:from :toolmaker-workshop-coordination/GovernorDecision)
+    (:to :toolmaker-workshop-coordination/WorkshopTask)
+    (:foreign-key :toolmaker-workshop-coordination/entityId))
+
+  (relation :toolmaker-workshop-coordination/decisionLoggedInLedger
+    (:from :toolmaker-workshop-coordination/GovernorDecision)
+    (:to :toolmaker-workshop-coordination/AuditLedgerEntry)
+    (:foreign-key :toolmaker-workshop-coordination/entityId))
+
+  (relation :toolmaker-workshop-coordination/measurementValidatesTask
+    (:from :toolmaker-workshop-coordination/PhysicsMeasurement)
+    (:to :toolmaker-workshop-coordination/WorkshopTask)
+    (:foreign-key :toolmaker-workshop-coordination/entityId))
+
+  (action :toolmaker-workshop-coordination/register-crew
+    (:target :toolmaker-workshop-coordination/ToolmakerCrew)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Registers a new toolmaking crew into the workshop scheduling system with certification validation."))
+
+  (action :toolmaker-workshop-coordination/assign-task-to-crew
+    (:target :toolmaker-workshop-coordination/WorkshopTask)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Assigns a workshop task to a specific toolmaking crew based on availability and certification match."))
+
+  (action :toolmaker-workshop-coordination/submit-supply-order
+    (:target :toolmaker-workshop-coordination/SupplyOrder)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Submits a new raw material or tooling supply order into the logistics coordination pipeline."))
+
+  (action :toolmaker-workshop-coordination/render-governor-decision
+    (:target :toolmaker-workshop-coordination/GovernorDecision)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Executes the governor stage of the actor state-graph to produce a governance decision for a task."))
+
+  (action :toolmaker-workshop-coordination/record-audit-entry
+    (:target :toolmaker-workshop-coordination/AuditLedgerEntry)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Appends an immutable audit ledger entry recording a state transition in the actor pipeline."))
+
+  (action :toolmaker-workshop-coordination/log-physics-measurement
+    (:target :toolmaker-workshop-coordination/PhysicsMeasurement)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Records a physical-AI measurement from the physai_measure probe for process-physics validation."))
+
+)

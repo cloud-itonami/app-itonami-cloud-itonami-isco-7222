@@ -1,0 +1,90 @@
+{
+  "ontologyRid": "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-722-v1",
+  "ontologyApiName": "cloudItonamiAppItonamiCloudItonamiIsco7222",
+  "ontologySha256": "82a1201f3aaa8cf63d921618577ddb195e790f7c7344dc26cea2dc0b9e20af49",
+  "ontologyMetadataSha256": "7fab87033d4585c26227c7fafee940678893ce5781277fbf25a93328fc59a1d3",
+  "sdkTreeSha256": "5a63e476db57f5bce077357823955db47473544bfff132ad6b1226a92507e1c1",
+  "fileCount": 20,
+  "files": [
+    {
+      "path": "sdk/OntologyMetadata.ts",
+      "sha256": "70da1502dc86d4c97688da1db593e53d8ebeaa569d9bc0ac2bee9c11b58e5168"
+    },
+    {
+      "path": "sdk/index.ts",
+      "sha256": "ca01e5066ae19c12c187edb482bbb212452a102e7f7801e697e55ae3edb7b053"
+    },
+    {
+      "path": "sdk/ontology/actions.ts",
+      "sha256": "65ea25ee89aa9b431458f145259272609e4af058292734686f14274436284b19"
+    },
+    {
+      "path": "sdk/ontology/actions/assignTaskToCrew.ts",
+      "sha256": "0105df9a555142b02bf7d315e710281de8819c5563b768581154635a66154c9c"
+    },
+    {
+      "path": "sdk/ontology/actions/logPhysicsMeasurement.ts",
+      "sha256": "675b3eeac4e061d40ae89f883bc8b3f9c2ba166f8cb71d6a5e896ce1378a6fa1"
+    },
+    {
+      "path": "sdk/ontology/actions/recordAuditEntry.ts",
+      "sha256": "5e9e692841b22202c9873df5da544069692ffd6350ac9f88f76314d0c5968f7e"
+    },
+    {
+      "path": "sdk/ontology/actions/registerCrew.ts",
+      "sha256": "f1a19b0f802fe0b9c1b7c3c93d6a9265d859c06da923a7d87544b8d2619ab9cc"
+    },
+    {
+      "path": "sdk/ontology/actions/renderGovernorDecision.ts",
+      "sha256": "ad10d71b4200dfafc0193fe10d00a5eaff57e5f12ba47176b9cb6ac3b87f2913"
+    },
+    {
+      "path": "sdk/ontology/actions/submitSupplyOrder.ts",
+      "sha256": "970916b525e77c4b5bafc92e255080ccc8c810090d2e6160073429ad866995de"
+    },
+    {
+      "path": "sdk/ontology/agents.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    },
+    {
+      "path": "sdk/ontology/interfaces.ts",
+      "sha256": "880015bae18831f601d8d4b2bac91a534e2cc2b1b79c6e75658dbf90cf86e3b5"
+    },
+    {
+      "path": "sdk/ontology/interfaces/DomainGovernedArtifact.ts",
+      "sha256": "f7754ec75794e6e2df458e6d81de6b088b0f89566bddac24e18128db2c5bbfcf"
+    },
+    {
+      "path": "sdk/ontology/objects.ts",
+      "sha256": "0a6c867784e841d38b15b11defd189f49cdd95b60b82b8f15d57a8db902a961b"
+    },
+    {
+      "path": "sdk/ontology/objects/AuditLedgerEntry.ts",
+      "sha256": "67a0ce970ef85aec00a9aae63c0f11ab94a6a1da8443d76b04a75d12f8cf74b3"
+    },
+    {
+      "path": "sdk/ontology/objects/GovernorDecision.ts",
+      "sha256": "2c46dae46b02e5a5663fa256356e28b8e936de920505332fe9aebe0523be79a0"
+    },
+    {
+      "path": "sdk/ontology/objects/PhysicsMeasurement.ts",
+      "sha256": "1d33d1060edb08c6b1964947b402d4ebfa0076fb6ba29735e94ecf543b3d2991"
+    },
+    {
+      "path": "sdk/ontology/objects/SupplyOrder.ts",
+      "sha256": "1a1cc12850cc1c5656663354832ff14bed1ba6642d8723e7add26f840d2df832"
+    },
+    {
+      "path": "sdk/ontology/objects/ToolmakerCrew.ts",
+      "sha256": "5dd9045a09d54a29cc8489d90fba64772462bcc514b6762780eb6752e6b6a041"
+    },
+    {
+      "path": "sdk/ontology/objects/WorkshopTask.ts",
+      "sha256": "b745b1704779c8ca95c8022ca0eb33ac86810eab6103b06e611f80ef20f88671"
+    },
+    {
+      "path": "sdk/ontology/queries.ts",
+      "sha256": "8e609bb71c20b858c77f0e9f90bb1319db8477b13f9f965f1a1e18524bf50881"
+    }
+  ]
+}
